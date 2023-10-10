@@ -1,6 +1,12 @@
 <p style="color: green"><%= notice %></p>
 
-<h1>Events</h1>
+<% if @filter == "done" %>
+  <h1>Complete Events</h1>
+<% elsif @filter == "incomplete" %>
+  <h1>Incomplete Events</h1>
+<% else %>
+  <h1>All Events</h1>
+<% end %>
 
 <div id="events">
   <% @events.each do |event| %>
@@ -12,3 +18,6 @@
 </div>
 
 <%= link_to "New event", new_event_path %>
+<%= link_to "All Events", events_path %> |
+<%= link_to "Complete Events", events_path(done: true) %> |
+<%= link_to "Incomplete Events", events_path(done: false) %>

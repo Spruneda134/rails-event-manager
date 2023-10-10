@@ -4,7 +4,16 @@ class EventsController < ApplicationController
 
   # GET /events or /events.json
   def index
-    @events = Event.all
+    if params[:done] == "true"
+      @events = Event.where(:done=>true)
+      @filter = "done"
+    elsif params[:done] == "false"
+      @events = Event.where(done: false)
+      @filter = "incomplete"
+    else
+      @events = Event.all
+      @filter = "all"
+    end
   end
 
   # GET /events/1 or /events/1.json
